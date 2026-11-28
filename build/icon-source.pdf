@@ -1,0 +1,86 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [3 0 R] >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 1024 1024] /Resources << /Font << /F1 5 0 R >> /ExtGState << /GS1 6 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 612 >>
+stream
+q
+0.071 0.278 0.259 rg
+286 96 m
+738 96 l
+823.063 96 928 200.937 928 286 c
+928 738 l
+928 823.063 823.063 928 738 928 c
+286 928 l
+200.937 928 96 823.063 96 738 c
+96 286 l
+96 200.937 200.937 96 286 96 c
+h
+f
+Q
+q
+286 96 m
+738 96 l
+823.063 96 928 200.937 928 286 c
+928 738 l
+928 823.063 823.063 928 738 928 c
+286 928 l
+200.937 928 96 823.063 96 738 c
+96 286 l
+96 200.937 200.937 96 286 96 c
+h
+W n
+0.055 0.227 0.212 rg
+96 96 96 832 re
+f
+1 1 1 rg
+/GS1 gs
+96 778 832 150 re
+f
+Q
+q
+0.961 0.776 0.271 rg
+636 928 m
+726 928 l
+726 372 l
+681 424 l
+636 372 l
+h
+f
+Q
+BT
+/F1 600 Tf
+0.969 0.961 0.941 rg
+1 0 0 1 258 330 Tm
+(L) Tj
+ET
+
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold >>
+endobj
+6 0 obj
+<< /Type /ExtGState /ca 0.055 >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000271 00000 n 
+0000000934 00000 n 
+0000001005 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1053
+%%EOF

@@ -1,0 +1,194 @@
+{
+  "name": "lexicon-reader",
+  "productName": "Lexicon",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "description": "Lexicon — a local-first reader and notebook for PDF, EPUB, Word, Markdown and text, with annotation, side-by-side notes and cross-references",
+  "author": {
+    "name": "Lexicon"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "app": "concurrently -k -s first -n vite,electron \"vite\" \"wait-on tcp:5180 && LEXICON_DEV=1 electron .\"",
+    "app:prod": "npm run build && electron .",
+    "dist": "npm run build && electron-builder --mac",
+    "dist:universal": "npm run build && electron-builder --mac --universal",
+    "icon": "node scripts/make-icon.mjs"
+  },
+  "dependencies": {
+    "dompurify": "^3.2.4",
+    "jszip": "^3.10.1",
+    "libarchive-wasm": "^1.2.0",
+    "lucide-react": "^0.469.0",
+    "mammoth": "^1.9.0",
+    "marked": "^15.0.6",
+    "pdfjs-dist": "^4.10.38",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^4.5.5"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "electron": "33.2.1",
+    "electron-builder": "24.13.3",
+    "typescript": "^5.7.3",
+    "vite": "^5.4.11",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "com.lexicon.reader",
+    "productName": "Lexicon",
+    "copyright": "Local-first. Your documents never leave this machine.",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "build/icon.icns",
+      "darkModeSupport": true,
+      "identity": null,
+      "extendInfo": {
+        "NSHumanReadableCopyright": "Local-first reading. Nothing is uploaded.",
+        "CFBundleDocumentTypes": [
+          {
+            "CFBundleTypeName": "PDF document",
+            "CFBundleTypeRole": "Editor",
+            "LSHandlerRank": "Alternate",
+            "LSItemContentTypes": [
+              "com.adobe.pdf"
+            ]
+          },
+          {
+            "CFBundleTypeName": "EPUB book",
+            "CFBundleTypeRole": "Editor",
+            "LSHandlerRank": "Alternate",
+            "LSItemContentTypes": [
+              "org.idpf.epub-container"
+            ]
+          },
+          {
+            "CFBundleTypeName": "Word document",
+            "CFBundleTypeRole": "Editor",
+            "LSHandlerRank": "Alternate",
+            "LSItemContentTypes": [
+              "org.openxmlformats.wordprocessingml.document",
+              "com.microsoft.word.doc"
+            ]
+          },
+          {
+            "CFBundleTypeName": "Text document",
+            "CFBundleTypeRole": "Editor",
+            "LSHandlerRank": "Alternate",
+            "LSItemContentTypes": [
+              "public.plain-text",
+              "net.daringfireball.markdown",
+              "public.html"
+            ]
+          },
+          {
+            "CFBundleTypeName": "Comic book archive",
+            "CFBundleTypeRole": "Editor",
+            "LSHandlerRank": "Alternate",
+            "CFBundleTypeExtensions": [
+              "cbz",
+              "cbr"
+            ]
+          }
+        ]
+      }
+    },
+    "dmg": {
+      "title": "Lexicon ${version}",
+      "contents": [
+        {
+          "x": 140,
+          "y": 200
+        },
+        {
+          "x": 400,
+          "y": 200,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "fileAssociations": [
+      {
+        "ext": "pdf",
+        "name": "PDF document",
+        "role": "Editor",
+        "rank": "Alternate"
+      },
+      {
+        "ext": "epub",
+        "name": "EPUB book",
+        "role": "Editor",
+        "rank": "Alternate"
+      },
+      {
+        "ext": "docx",
+        "name": "Word document",
+        "role": "Editor",
+        "rank": "Alternate"
+      },
+      {
+        "ext": "md",
+        "name": "Markdown",
+        "role": "Editor",
+        "rank": "Alternate"
+      },
+      {
+        "ext": "txt",
+        "name": "Text",
+        "role": "Editor",
+        "rank": "Alternate"
+      },
+      {
+        "ext": "html",
+        "name": "Web page",
+        "role": "Editor",
+        "rank": "Alternate"
+      },
+      {
+        "ext": "cbz",
+        "name": "Comic book archive",
+        "role": "Editor",
+        "rank": "Alternate"
+      },
+      {
+        "ext": "cbr",
+        "name": "Comic book archive",
+        "role": "Editor",
+        "rank": "Alternate"
+      }
+    ]
+  }
+}
